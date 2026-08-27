@@ -1,0 +1,178 @@
+{
+  "run_id": "run_1785487958.795235",
+  "query": "Explain quantum computing principles",
+  "metadata": {
+    "run_id": "run_1785487958.795235",
+    "start_time": "2026-07-31T14:22:38.795267",
+    "end_time": "2026-07-31T14:22:38.798737",
+    "total_latency_ms": 0.010013580322265625,
+    "total_tokens": 1020,
+    "nodes_executed": [
+      "plan",
+      "retrieve",
+      "reason",
+      "tool_call",
+      "synthesize"
+    ],
+    "failure_mode": "context_overflow",
+    "failure_confidence": 0.6,
+    "failure_evidence": [
+      "token",
+      "token"
+    ]
+  },
+  "trace": [
+    {
+      "node_name": "plan",
+      "input_data": {
+        "query": "Explain quantum computing principles"
+      },
+      "output_data": {
+        "query": "Explain quantum computing principles",
+        "sub_questions": [
+          "What is the main topic of: Explain quantum computing principles?",
+          "What are the key aspects of: Explain quantum computing principles?",
+          "What evidence supports: Explain quantum computing principles?"
+        ],
+        "strategy": "decompose-and-conquer"
+      },
+      "latency_ms": 0.0016689300537109375,
+      "timestamp": "2026-07-31T14:22:38.795291",
+      "tokens_used": {
+        "input": 20,
+        "output": 50
+      },
+      "error": null
+    },
+    {
+      "node_name": "retrieve",
+      "input_data": {
+        "sub_questions": [
+          "What is the main topic of: Explain quantum computing principles?",
+          "What are the key aspects of: Explain quantum computing principles?",
+          "What evidence supports: Explain quantum computing principles?"
+        ]
+      },
+      "output_data": {
+        "documents": [
+          {
+            "id": "doc_0",
+            "content": "Content for: What is the main topic of: Explain quantum computing principles?",
+            "relevance": 0.95
+          },
+          {
+            "id": "doc_1",
+            "content": "Content for: What are the key aspects of: Explain quantum computing principles?",
+            "relevance": 0.95
+          },
+          {
+            "id": "doc_2",
+            "content": "Content for: What evidence supports: Explain quantum computing principles?",
+            "relevance": 0.95
+          }
+        ],
+        "total_docs": 3,
+        "retrieval_source": "vector-db"
+      },
+      "latency_ms": 0.003814697265625,
+      "timestamp": "2026-07-31T14:22:38.795320",
+      "tokens_used": {
+        "input": 100,
+        "output": 200
+      },
+      "error": null
+    },
+    {
+      "node_name": "reason",
+      "input_data": {
+        "doc_count": 3,
+        "question_count": 3
+      },
+      "output_data": {
+        "interpretations": [
+          "Analysis of What is the main topic of: Explain quantum computing principles?: Supporting evidence found",
+          "Analysis of What are the key aspects of: Explain quantum computing principles?: Supporting evidence found",
+          "Analysis of What evidence supports: Explain quantum computing principles?: Supporting evidence found"
+        ],
+        "confidence_scores": [
+          0.85,
+          0.8,
+          0.75
+        ],
+        "logic_chain": "Deductive reasoning from retrieved facts"
+      },
+      "latency_ms": 0.0021457672119140625,
+      "timestamp": "2026-07-31T14:22:38.795364",
+      "tokens_used": {
+        "input": 150,
+        "output": 120
+      },
+      "error": null
+    },
+    {
+      "node_name": "tool_call",
+      "input_data": {
+        "reasoning_summary": "Analyzed findings"
+      },
+      "output_data": {
+        "tool_selected": "web_search",
+        "tool_input": {
+          "query": "Explain quantum computing principles",
+          "num_results": 5
+        },
+        "tool_result": "Search results for: Explain quantum computing principles",
+        "success": true
+      },
+      "latency_ms": 0.001430511474609375,
+      "timestamp": "2026-07-31T14:22:38.795372",
+      "tokens_used": {
+        "input": 80,
+        "output": 90
+      },
+      "error": null
+    },
+    {
+      "node_name": "synthesize",
+      "input_data": {
+        "stages_completed": 4
+      },
+      "output_data": {
+        "answer": "Synthesized answer combining all sources",
+        "confidence": 0.87,
+        "sources_used": 3,
+        "methodology": "multi-source reasoning"
+      },
+      "latency_ms": 0.00095367431640625,
+      "timestamp": "2026-07-31T14:22:38.795399",
+      "tokens_used": {
+        "input": 60,
+        "output": 150
+      },
+      "error": null
+    }
+  ],
+  "final_output": {
+    "answer": "Synthesized answer combining all sources",
+    "confidence": 0.87,
+    "sources_used": 3,
+    "methodology": "multi-source reasoning"
+  },
+  "classification": {
+    "rule_based": {
+      "failure_mode": "context_overflow",
+      "confidence": 0.6,
+      "evidence": [
+        "token",
+        "token"
+      ]
+    },
+    "llm_judge": {
+      "failure_mode": "unknown",
+      "confidence": 0.45,
+      "evidence": [
+        "5 nodes executed",
+        "{'answer': 'Synthesized answer combining all sources', 'confidence': 0.87, 'sources_used': 3, 'methodology': 'multi-source reasoning'}"
+      ]
+    }
+  }
+}

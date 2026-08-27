@@ -1,0 +1,10 @@
+﻿python : Traceback (most recent call last):
+At line:4 char:1
++ python src/evaluation.py 2>&1 | tee evaluation_output.txt
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "E:\GaTech\PERSONAL_Project\MainProjects\Project2\src\evaluation.py", line 10, in <module>
+    from .agent import ResearchAgent
+ImportError: attempted relative import with no known parent package

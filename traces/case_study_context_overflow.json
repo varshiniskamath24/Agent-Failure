@@ -1,0 +1,445 @@
+{
+  "original_run_id": "run_1785489935.222321",
+  "original_outcome": {
+    "answer": "Synthesized answer combining all sources",
+    "confidence": 0.87,
+    "sources_used": 3,
+    "methodology": "multi-source reasoning"
+  },
+  "original_failure_mode": "context_overflow",
+  "replays": [
+    {
+      "replay_id": "replay_1785489935.75265",
+      "source_run_id": "run_1785489935.222321",
+      "swapped_node": "plan",
+      "swapped_node_index": 0,
+      "original_output": {
+        "query": "What is machine learning and how does it work?",
+        "sub_questions": [
+          "What is the main topic of: What is machine learning and how does it work??",
+          "What are the key aspects of: What is machine learning and how does it work??",
+          "What evidence supports: What is machine learning and how does it work??"
+        ],
+        "strategy": "decompose-and-conquer"
+      },
+      "swapped_input": {
+        "modified": true
+      },
+      "downstream_outputs": {
+        "retrieve": {
+          "documents": [],
+          "total_docs": 0,
+          "retrieval_source": "simulated"
+        },
+        "reason": {
+          "interpretations": [
+            "Interpretation 0",
+            "Interpretation 1",
+            "Interpretation 2"
+          ],
+          "confidence_scores": [
+            0.8,
+            0.75,
+            0.7
+          ],
+          "logic_chain": "Simulated reasoning"
+        },
+        "tool_call": {
+          "tool_selected": "web_search",
+          "tool_input": {
+            "query": "simulated",
+            "num_results": 5
+          },
+          "tool_result": "Simulated search results",
+          "success": true
+        },
+        "synthesize": {
+          "answer": "Synthesized answer from counterfactual",
+          "confidence": 0.82,
+          "sources_used": 3,
+          "methodology": "modified-source reasoning"
+        }
+      },
+      "original_final_output": {
+        "answer": "Synthesized answer combining all sources",
+        "confidence": 0.87,
+        "sources_used": 3,
+        "methodology": "multi-source reasoning"
+      },
+      "new_final_output": {
+        "answer": "Synthesized answer from counterfactual",
+        "confidence": 0.82,
+        "sources_used": 3,
+        "methodology": "modified-source reasoning"
+      },
+      "outcome_changed": true,
+      "impact_analysis": {
+        "outcome_changed": true,
+        "key_differences": [
+          "Final answer differs",
+          "Confidence changed: 0.87 \u2192 0.82"
+        ]
+      },
+      "success": true
+    },
+    {
+      "replay_id": "replay_1785489935.753168",
+      "source_run_id": "run_1785489935.222321",
+      "swapped_node": "retrieve",
+      "swapped_node_index": 1,
+      "original_output": {
+        "documents": [
+          {
+            "id": "doc_0",
+            "content": "Content for: What is the main topic of: What is machine learning and how does it work??",
+            "relevance": 0.95
+          },
+          {
+            "id": "doc_1",
+            "content": "Content for: What are the key aspects of: What is machine learning and how does it work??",
+            "relevance": 0.95
+          },
+          {
+            "id": "doc_2",
+            "content": "Content for: What evidence supports: What is machine learning and how does it work??",
+            "relevance": 0.95
+          }
+        ],
+        "total_docs": 3,
+        "retrieval_source": "vector-db"
+      },
+      "swapped_input": {
+        "improved_retrieval": true
+      },
+      "downstream_outputs": {
+        "reason": {
+          "interpretations": [
+            "Interpretation 0",
+            "Interpretation 1",
+            "Interpretation 2"
+          ],
+          "confidence_scores": [
+            0.8,
+            0.75,
+            0.7
+          ],
+          "logic_chain": "Simulated reasoning"
+        },
+        "tool_call": {
+          "tool_selected": "web_search",
+          "tool_input": {
+            "query": "simulated",
+            "num_results": 5
+          },
+          "tool_result": "Simulated search results",
+          "success": true
+        },
+        "synthesize": {
+          "answer": "Synthesized answer from counterfactual",
+          "confidence": 0.82,
+          "sources_used": 3,
+          "methodology": "modified-source reasoning"
+        }
+      },
+      "original_final_output": {
+        "answer": "Synthesized answer combining all sources",
+        "confidence": 0.87,
+        "sources_used": 3,
+        "methodology": "multi-source reasoning"
+      },
+      "new_final_output": {
+        "answer": "Synthesized answer from counterfactual",
+        "confidence": 0.82,
+        "sources_used": 3,
+        "methodology": "modified-source reasoning"
+      },
+      "outcome_changed": true,
+      "impact_analysis": {
+        "outcome_changed": true,
+        "key_differences": [
+          "Final answer differs",
+          "Confidence changed: 0.87 \u2192 0.82"
+        ]
+      },
+      "success": true
+    },
+    {
+      "replay_id": "replay_1785489935.753634",
+      "source_run_id": "run_1785489935.222321",
+      "swapped_node": "reason",
+      "swapped_node_index": 2,
+      "original_output": {
+        "interpretations": [
+          "Analysis of What is the main topic of: What is machine learning and how does it work??: Supporting evidence found",
+          "Analysis of What are the key aspects of: What is machine learning and how does it work??: Supporting evidence found",
+          "Analysis of What evidence supports: What is machine learning and how does it work??: Supporting evidence found"
+        ],
+        "confidence_scores": [
+          0.85,
+          0.8,
+          0.75
+        ],
+        "logic_chain": "Deductive reasoning from retrieved facts"
+      },
+      "swapped_input": {
+        "better_reasoning": true
+      },
+      "downstream_outputs": {
+        "tool_call": {
+          "tool_selected": "web_search",
+          "tool_input": {
+            "query": "simulated",
+            "num_results": 5
+          },
+          "tool_result": "Simulated search results",
+          "success": true
+        },
+        "synthesize": {
+          "answer": "Synthesized answer from counterfactual",
+          "confidence": 0.82,
+          "sources_used": 3,
+          "methodology": "modified-source reasoning"
+        }
+      },
+      "original_final_output": {
+        "answer": "Synthesized answer combining all sources",
+        "confidence": 0.87,
+        "sources_used": 3,
+        "methodology": "multi-source reasoning"
+      },
+      "new_final_output": {
+        "answer": "Synthesized answer from counterfactual",
+        "confidence": 0.82,
+        "sources_used": 3,
+        "methodology": "modified-source reasoning"
+      },
+      "outcome_changed": true,
+      "impact_analysis": {
+        "outcome_changed": true,
+        "key_differences": [
+          "Final answer differs",
+          "Confidence changed: 0.87 \u2192 0.82"
+        ]
+      },
+      "success": true
+    }
+  ],
+  "flipped_failures": [
+    {
+      "replay_id": "replay_1785489935.75265",
+      "source_run_id": "run_1785489935.222321",
+      "swapped_node": "plan",
+      "swapped_node_index": 0,
+      "original_output": {
+        "query": "What is machine learning and how does it work?",
+        "sub_questions": [
+          "What is the main topic of: What is machine learning and how does it work??",
+          "What are the key aspects of: What is machine learning and how does it work??",
+          "What evidence supports: What is machine learning and how does it work??"
+        ],
+        "strategy": "decompose-and-conquer"
+      },
+      "swapped_input": {
+        "modified": true
+      },
+      "downstream_outputs": {
+        "retrieve": {
+          "documents": [],
+          "total_docs": 0,
+          "retrieval_source": "simulated"
+        },
+        "reason": {
+          "interpretations": [
+            "Interpretation 0",
+            "Interpretation 1",
+            "Interpretation 2"
+          ],
+          "confidence_scores": [
+            0.8,
+            0.75,
+            0.7
+          ],
+          "logic_chain": "Simulated reasoning"
+        },
+        "tool_call": {
+          "tool_selected": "web_search",
+          "tool_input": {
+            "query": "simulated",
+            "num_results": 5
+          },
+          "tool_result": "Simulated search results",
+          "success": true
+        },
+        "synthesize": {
+          "answer": "Synthesized answer from counterfactual",
+          "confidence": 0.82,
+          "sources_used": 3,
+          "methodology": "modified-source reasoning"
+        }
+      },
+      "original_final_output": {
+        "answer": "Synthesized answer combining all sources",
+        "confidence": 0.87,
+        "sources_used": 3,
+        "methodology": "multi-source reasoning"
+      },
+      "new_final_output": {
+        "answer": "Synthesized answer from counterfactual",
+        "confidence": 0.82,
+        "sources_used": 3,
+        "methodology": "modified-source reasoning"
+      },
+      "outcome_changed": true,
+      "impact_analysis": {
+        "outcome_changed": true,
+        "key_differences": [
+          "Final answer differs",
+          "Confidence changed: 0.87 \u2192 0.82"
+        ]
+      },
+      "success": true
+    },
+    {
+      "replay_id": "replay_1785489935.753168",
+      "source_run_id": "run_1785489935.222321",
+      "swapped_node": "retrieve",
+      "swapped_node_index": 1,
+      "original_output": {
+        "documents": [
+          {
+            "id": "doc_0",
+            "content": "Content for: What is the main topic of: What is machine learning and how does it work??",
+            "relevance": 0.95
+          },
+          {
+            "id": "doc_1",
+            "content": "Content for: What are the key aspects of: What is machine learning and how does it work??",
+            "relevance": 0.95
+          },
+          {
+            "id": "doc_2",
+            "content": "Content for: What evidence supports: What is machine learning and how does it work??",
+            "relevance": 0.95
+          }
+        ],
+        "total_docs": 3,
+        "retrieval_source": "vector-db"
+      },
+      "swapped_input": {
+        "improved_retrieval": true
+      },
+      "downstream_outputs": {
+        "reason": {
+          "interpretations": [
+            "Interpretation 0",
+            "Interpretation 1",
+            "Interpretation 2"
+          ],
+          "confidence_scores": [
+            0.8,
+            0.75,
+            0.7
+          ],
+          "logic_chain": "Simulated reasoning"
+        },
+        "tool_call": {
+          "tool_selected": "web_search",
+          "tool_input": {
+            "query": "simulated",
+            "num_results": 5
+          },
+          "tool_result": "Simulated search results",
+          "success": true
+        },
+        "synthesize": {
+          "answer": "Synthesized answer from counterfactual",
+          "confidence": 0.82,
+          "sources_used": 3,
+          "methodology": "modified-source reasoning"
+        }
+      },
+      "original_final_output": {
+        "answer": "Synthesized answer combining all sources",
+        "confidence": 0.87,
+        "sources_used": 3,
+        "methodology": "multi-source reasoning"
+      },
+      "new_final_output": {
+        "answer": "Synthesized answer from counterfactual",
+        "confidence": 0.82,
+        "sources_used": 3,
+        "methodology": "modified-source reasoning"
+      },
+      "outcome_changed": true,
+      "impact_analysis": {
+        "outcome_changed": true,
+        "key_differences": [
+          "Final answer differs",
+          "Confidence changed: 0.87 \u2192 0.82"
+        ]
+      },
+      "success": true
+    },
+    {
+      "replay_id": "replay_1785489935.753634",
+      "source_run_id": "run_1785489935.222321",
+      "swapped_node": "reason",
+      "swapped_node_index": 2,
+      "original_output": {
+        "interpretations": [
+          "Analysis of What is the main topic of: What is machine learning and how does it work??: Supporting evidence found",
+          "Analysis of What are the key aspects of: What is machine learning and how does it work??: Supporting evidence found",
+          "Analysis of What evidence supports: What is machine learning and how does it work??: Supporting evidence found"
+        ],
+        "confidence_scores": [
+          0.85,
+          0.8,
+          0.75
+        ],
+        "logic_chain": "Deductive reasoning from retrieved facts"
+      },
+      "swapped_input": {
+        "better_reasoning": true
+      },
+      "downstream_outputs": {
+        "tool_call": {
+          "tool_selected": "web_search",
+          "tool_input": {
+            "query": "simulated",
+            "num_results": 5
+          },
+          "tool_result": "Simulated search results",
+          "success": true
+        },
+        "synthesize": {
+          "answer": "Synthesized answer from counterfactual",
+          "confidence": 0.82,
+          "sources_used": 3,
+          "methodology": "modified-source reasoning"
+        }
+      },
+      "original_final_output": {
+        "answer": "Synthesized answer combining all sources",
+        "confidence": 0.87,
+        "sources_used": 3,
+        "methodology": "multi-source reasoning"
+      },
+      "new_final_output": {
+        "answer": "Synthesized answer from counterfactual",
+        "confidence": 0.82,
+        "sources_used": 3,
+        "methodology": "modified-source reasoning"
+      },
+      "outcome_changed": true,
+      "impact_analysis": {
+        "outcome_changed": true,
+        "key_differences": [
+          "Final answer differs",
+          "Confidence changed: 0.87 \u2192 0.82"
+        ]
+      },
+      "success": true
+    }
+  ],
+  "case_summary": "By modifying 3 node(s), the original failure (context_overflow) could have been resolved."
+}

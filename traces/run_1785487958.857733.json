@@ -1,0 +1,178 @@
+{
+  "run_id": "run_1785487958.857733",
+  "query": "How do vaccines work?",
+  "metadata": {
+    "run_id": "run_1785487958.857733",
+    "start_time": "2026-07-31T14:22:38.857765",
+    "end_time": "2026-07-31T14:22:38.860104",
+    "total_latency_ms": 0.027179718017578125,
+    "total_tokens": 1020,
+    "nodes_executed": [
+      "plan",
+      "retrieve",
+      "reason",
+      "tool_call",
+      "synthesize"
+    ],
+    "failure_mode": "context_overflow",
+    "failure_confidence": 0.6,
+    "failure_evidence": [
+      "token",
+      "token"
+    ]
+  },
+  "trace": [
+    {
+      "node_name": "plan",
+      "input_data": {
+        "query": "How do vaccines work?"
+      },
+      "output_data": {
+        "query": "How do vaccines work?",
+        "sub_questions": [
+          "What is the main topic of: How do vaccines work??",
+          "What are the key aspects of: How do vaccines work??",
+          "What evidence supports: How do vaccines work??"
+        ],
+        "strategy": "decompose-and-conquer"
+      },
+      "latency_ms": 0.019550323486328125,
+      "timestamp": "2026-07-31T14:22:38.857788",
+      "tokens_used": {
+        "input": 20,
+        "output": 50
+      },
+      "error": null
+    },
+    {
+      "node_name": "retrieve",
+      "input_data": {
+        "sub_questions": [
+          "What is the main topic of: How do vaccines work??",
+          "What are the key aspects of: How do vaccines work??",
+          "What evidence supports: How do vaccines work??"
+        ]
+      },
+      "output_data": {
+        "documents": [
+          {
+            "id": "doc_0",
+            "content": "Content for: What is the main topic of: How do vaccines work??",
+            "relevance": 0.95
+          },
+          {
+            "id": "doc_1",
+            "content": "Content for: What are the key aspects of: How do vaccines work??",
+            "relevance": 0.95
+          },
+          {
+            "id": "doc_2",
+            "content": "Content for: What evidence supports: How do vaccines work??",
+            "relevance": 0.95
+          }
+        ],
+        "total_docs": 3,
+        "retrieval_source": "vector-db"
+      },
+      "latency_ms": 0.003337860107421875,
+      "timestamp": "2026-07-31T14:22:38.857817",
+      "tokens_used": {
+        "input": 100,
+        "output": 200
+      },
+      "error": null
+    },
+    {
+      "node_name": "reason",
+      "input_data": {
+        "doc_count": 3,
+        "question_count": 3
+      },
+      "output_data": {
+        "interpretations": [
+          "Analysis of What is the main topic of: How do vaccines work??: Supporting evidence found",
+          "Analysis of What are the key aspects of: How do vaccines work??: Supporting evidence found",
+          "Analysis of What evidence supports: How do vaccines work??: Supporting evidence found"
+        ],
+        "confidence_scores": [
+          0.85,
+          0.8,
+          0.75
+        ],
+        "logic_chain": "Deductive reasoning from retrieved facts"
+      },
+      "latency_ms": 0.002384185791015625,
+      "timestamp": "2026-07-31T14:22:38.857846",
+      "tokens_used": {
+        "input": 150,
+        "output": 120
+      },
+      "error": null
+    },
+    {
+      "node_name": "tool_call",
+      "input_data": {
+        "reasoning_summary": "Analyzed findings"
+      },
+      "output_data": {
+        "tool_selected": "web_search",
+        "tool_input": {
+          "query": "How do vaccines work?",
+          "num_results": 5
+        },
+        "tool_result": "Search results for: How do vaccines work?",
+        "success": true
+      },
+      "latency_ms": 0.0007152557373046875,
+      "timestamp": "2026-07-31T14:22:38.857866",
+      "tokens_used": {
+        "input": 80,
+        "output": 90
+      },
+      "error": null
+    },
+    {
+      "node_name": "synthesize",
+      "input_data": {
+        "stages_completed": 4
+      },
+      "output_data": {
+        "answer": "Synthesized answer combining all sources",
+        "confidence": 0.87,
+        "sources_used": 3,
+        "methodology": "multi-source reasoning"
+      },
+      "latency_ms": 0.0011920928955078125,
+      "timestamp": "2026-07-31T14:22:38.857873",
+      "tokens_used": {
+        "input": 60,
+        "output": 150
+      },
+      "error": null
+    }
+  ],
+  "final_output": {
+    "answer": "Synthesized answer combining all sources",
+    "confidence": 0.87,
+    "sources_used": 3,
+    "methodology": "multi-source reasoning"
+  },
+  "classification": {
+    "rule_based": {
+      "failure_mode": "context_overflow",
+      "confidence": 0.6,
+      "evidence": [
+        "token",
+        "token"
+      ]
+    },
+    "llm_judge": {
+      "failure_mode": "unknown",
+      "confidence": 0.45,
+      "evidence": [
+        "5 nodes executed",
+        "{'answer': 'Synthesized answer combining all sources', 'confidence': 0.87, 'sources_used': 3, 'methodology': 'multi-source reasoning'}"
+      ]
+    }
+  }
+}
